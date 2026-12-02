@@ -11,7 +11,7 @@ adofai_router: APIRouter = APIRouter(prefix="/adofai")
 
 templates: Jinja2Templates = setup_templates(directory="templates")
 
-with open("static/db/data.json", "r") as f:
+with open("static/db/data.json", "r", encoding="utf-8") as f:
     data = json.load(f)
     data = list(data["adofai"].values())
 
@@ -63,6 +63,7 @@ async def custom_download(request: Request, downloads: str) -> RedirectResponse:
         "dreamy-express",
         "kokushimusou",
         "sonic-blaster",
+        "outlaws",
     ]
     if downloads in AVAILABLE_DOWNLOADS:
         async with aiofiles.open("static/db/data.json", "r", encoding="utf-8") as f:

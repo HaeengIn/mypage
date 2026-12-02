@@ -46,6 +46,16 @@
         "chart": "HaeengIn",
         "vfx": "HaeengIn"
       }
+    },
+    "outlaws": {
+      "url": "/adofai/custom/download/outlaws",
+      "download": "https://files.haeengin.com/adofai-levels/Masarada%20-%20Outlaws.zip",
+      "label": "マサラダ - ㋰責任集合体",
+      "release-date": "2026-12-03",
+      "creator": {
+        "chart": "HaeengIn",
+        "vfx": "HaeengIn"
+      }
     }
   }
 }
