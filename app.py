@@ -1,18 +1,20 @@
 import json
+from typing import Any
 
-from fastapi import FastAPI, Request
-from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
-
+import aiofiles
 from auto_template import setup_templates
+from fastapi import FastAPI, Request
+from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 
-from routers.license import license_router
 from routers.adofai import adofai_router
+from routers.license import license_router
 
-app = FastAPI()
+app: FastAPI = FastAPI()
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
-templates = setup_templates(directory="templates")
+templates: Jinja2Templates = setup_templates(directory="templates")
 
 
 @app.middleware("http")
@@ -37,12 +39,16 @@ async def strip_trailing_slash(request: Request, call_next):
 
 
 @app.get("/")
-async def index(request: Request):
-    title = "NaGNae - Official website of HaeengIn"
-    h1 = "NaGNae"
-    h3 = "Official website of HaeengIn"
+async def index(request: Request) -> HTMLResponse:
+    title: str = "NaGNae - Official website of HaeengIn"
+    h1: str = "NaGNae"
+    h3: str = "Official website of HaeengIn"
 
-    context = {"title": title, "h1": h1, "h3": h3}
+    context: dict[str, str] = {
+        "title": title,
+        "h1": h1,
+        "h3": h3,
+    }
 
     return templates.TemplateResponse(
         request=request,
@@ -52,18 +58,18 @@ async def index(request: Request):
 
 
 @app.get("/about")
-async def about(request: Request):
-    with open("static/db/data.json", "r") as f:
-        data = json.load(f)
-        data = data["about"].values()
+async def about(request: Request) -> HTMLResponse:
+    async with aiofiles.open("static/db/data.json", "r", encoding="utf-8") as f:
+        data: dict = json.loads(await f.read())
+        data: dict = data["about"].values()
 
-        title = "About - NaGNae"
-        h1 = "Introducing HaeengIn"
-        h3 = "ADOFAI Amatuer Charter<br>FastAPI & Python Developer"
+        title: str = "About - NaGNae"
+        h1: str = "Introducing HaeengIn"
+        h3: str = "ADOFAI Amatuer Charter<br>FastAPI & Python Developer"
 
         css_file = "about"
 
-        context = {
+        context: dict[str, Any] = {
             "title": title,
             "h1": h1,
             "h3": h3,
@@ -79,11 +85,11 @@ async def about(request: Request):
 
 
 @app.get("/help/dollimpan")
-async def dollimpan(request: Request):
-    title = "돌림판 - 도움말"
-    h1 = title
+async def dollimpan(request: Request) -> HTMLResponse:
+    title: str = "돌림판 - 도움말"
+    h1: str = title
 
-    context = {
+    context: dict[str, str] = {
         "title": title,
         "h1": h1,
     }
@@ -96,12 +102,12 @@ async def dollimpan(request: Request):
 
 
 @app.get("/robots.txt")
-async def robots(request: Request):
+async def robots(request: Request) -> FileResponse:
     return FileResponse("./robots.txt")
 
 
 @app.get("/sitemap.xml")
-async def sitemap(request: Request):
+async def sitemap(request: Request) -> FileResponse:
     return FileResponse("./sitemap.xml")
 
 
