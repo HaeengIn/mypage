@@ -64,6 +64,7 @@ async def custom_download(request: Request, downloads: str) -> RedirectResponse:
         "kokushimusou",
         "sonic-blaster",
         "outlaws",
+        "jellyfish-gazing-up-at-the-moon",
     ]
     if downloads in AVAILABLE_DOWNLOADS:
         async with aiofiles.open("static/db/data.json", "r", encoding="utf-8") as f:
