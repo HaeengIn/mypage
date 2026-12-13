@@ -76,6 +76,16 @@
         "chart": "HaeengIn",
         "vfx": "HaeengIn"
       }
+    },
+    "true-home-true-world": {
+      "url": "/adofai/custom/download/true-home-true-world",
+      "download": "https://files.haeengin.com/adofai-levels/816ThreeNumbers%20-%20True%20Home%2C%20True%20World%20(2023%20Rework).zip",
+      "label": "816ThreeNumbers - True Home, True World (2023 Rework)",
+      "release-date": "2026-12-13",
+      "creator": {
+        "chart": "HaeengIn",
+        "vfx": "HaeengIn"
+      }
     }
   }
 }
